@@ -1,4 +1,4 @@
-from models.hierarchical_doc import SectionNode
+from models.service_models.hierarchical_doc import SectionNode
 
 
 def format_node_label(node: SectionNode) -> str:

@@ -2,13 +2,13 @@ from services.llm_service import llm_service
 from services.neo4j.neo4j_service import neo4j_service
 
 class RetrieveService:
-    def retrieve(self, query: str):
+    def retrieve(self, doc_id: int, query: str):
         embed_query = llm_service.embed(query)
         
-        # Chọn feature phù hợp
-        feature = self.select_feature(query, embed_query)
+        # chọn feature tương ứng với doc_id
+        feature = neo4j_service.get_feature_by_doc_id(doc_id)
         if not feature:
-            return "Không tìm thấy chức năng mà người dùng yêu cầu"        
+            print(f"Không tìm thấy feature cho document {doc_id}")
         
         # Phân loại ý định
         intent = self.classify_intent(query, feature["content"])

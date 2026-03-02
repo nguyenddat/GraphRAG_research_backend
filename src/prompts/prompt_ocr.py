@@ -4,7 +4,7 @@ from typing import List, Optional
 from pydantic import BaseModel, Field
 from langchain_core.output_parsers import PydanticOutputParser
 
-from models.hierarchical_doc import LabelEnum, HeaderTypeEnum
+from models.service_models.hierarchical_doc import LabelEnum, HeaderTypeEnum
 
 prompt = """
 Bạn là một hệ thống OCR + phân tích layout tài liệu chuyên nghiệp.

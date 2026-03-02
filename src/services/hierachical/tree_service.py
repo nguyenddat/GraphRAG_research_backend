@@ -1,12 +1,13 @@
 from typing import List
 
 from services.llm_service import llm_service
-from models.hierarchical_doc import SectionNode
+from models.service_models.hierarchical_doc import SectionNode
 
 class TreeBuilder:
     """Class xây dựng cây tài liệu phân cấp"""
     def build(self, flat_nodes: List[SectionNode]) -> List[SectionNode]:
         """Pipeline xây dựng cây tài liệu phân cấp"""
+        print("-"*20 + "[TreeBuilder]" + "-"*20)
         naive_tree = self._build_naive_tree(flat_nodes)
         return self._build_final_tree(naive_tree)
     

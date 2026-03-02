@@ -7,6 +7,7 @@ from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from starlette.middleware.cors import CORSMiddleware
 
+from core import config
 from routes import total_router
 from services.neo4j.neo4j_service import neo4j_service
 

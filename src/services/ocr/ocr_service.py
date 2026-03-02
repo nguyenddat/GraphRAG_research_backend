@@ -3,14 +3,15 @@ from typing import List, Any
 
 import fitz
 
-from models.raw_doc import DocPageModel
-from models.hierarchical_doc import SectionNode, LabelEnum, HeaderTypeEnum
+from models.service_models.raw_doc import DocPageModel
+from models.service_models.hierarchical_doc import SectionNode, LabelEnum, HeaderTypeEnum
 from services.llm_service import llm_service
 
 
 class OCR:
     """Class OCR - bước đầu tiên trong pipeline"""
     def process(self, pdf_path: str) -> List[SectionNode]:
+        print("-"*20 + "[OCR]" + "-"*20)
         """pipeline hoàn chỉnh"""
         
         # chuyển file thành các ảnh trang

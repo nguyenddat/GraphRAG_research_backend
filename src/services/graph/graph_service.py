@@ -1,12 +1,8 @@
 from uuid import UUID
 from typing import List, Tuple
 
-import matplotlib.pyplot as plt
-import networkx as nx
-from collections import defaultdict, deque
-
-from models.hierarchical_doc import SectionNode, HeaderTypeEnum
-from models.graph import (
+from models.service_models.hierarchical_doc import SectionNode, HeaderTypeEnum
+from models.service_models.graph import (
     FeatureEntity,
     IntendedUser,
     StepEntity,
@@ -20,7 +16,8 @@ from services.llm_service import llm_service
 class GraphService:
 
     def tree_to_graph(self, tree: List[SectionNode]) -> GraphBuildResult:
-
+        print("-"*20 + "[GraphService]" + "-"*20)
+        
         feature = None
         intended_user = None
         instruction = None

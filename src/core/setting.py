@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     neo4j_uri: str = os.getenv("NEO4J_URI")
     neo4j_user: str = os.getenv("NEO4J_USER")
     neo4j_password: str = os.getenv("NEO4J_PASSWORD")
+    database_url: str = os.getenv("DATABASE_URL")
     
     # api key
     openrouter_api_key: SecretStr | None = None
