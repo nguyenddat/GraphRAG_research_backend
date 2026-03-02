@@ -1,0 +1,43 @@
+services:
+  backend:
+    build:
+      context: ./src
+      dockerfile: Dockerfile
+    container_name: graphrag_backend
+    env_file:
+      - ./src/.env
+    volumes:
+      - ./src:/app
+      - ./src/.env:/app/.env
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    command: [ "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload" ]
+    networks:
+      - fast_api
+    depends_on:
+      - neo4j
+
+  neo4j:
+    image: neo4j:5
+    container_name: graphrag_neo4j
+    restart: unless-stopped
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      - NEO4J_AUTH=neo4j/password123
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    networks:
+      - fast_api
+
+volumes:
+  neo4j_data:
+  neo4j_logs:
+
+
+networks:
+  fast_api:
+    driver: bridge
